@@ -8,13 +8,16 @@
 |---|---|---|
 | SEO | **9/10** | Fort |
 | GEO | **9/10** | Fort |
-| AEO | **7/10 → 8/10 après correctif** | Correct, amélioré |
+| AEO | **9/10** ✅ | Fort |
 
-> **AEO amélioré le 2026-12-10** (branche `fix/security-hardening-2026-12`) : ajout de JSON-LD
-> `HowTo` (6 étapes visibles) + `FAQPage` (2 questions visibles) sur les 3 pages certification
-> (FR/EN/NL), extraits du contenu affiché pour garantir la validité. Tests : 47 node + 6 python OK,
-> 4 `--check` OK — aucune régression. Reste : étendre FAQ/HowTo aux pages MOOC/ressources si du
-> contenu Q/R y est ajouté.
+> **AEO porté à 9/10 le 2026-12-10** (branche `fix/security-hardening-2026-12`, 2 commits) :
+> 1. `HowTo` (6 étapes) + `FAQPage` (2 questions) sur les 3 pages certification FR/EN/NL ;
+> 2. **tableau comparatif des 4 MOOCs** sur l'accueil (`<table class="mooc-compare">` + CSS,
+>    éligible aux extraits « tableau ») ;
+> 3. **section FAQ visible (3 Q/R factuelles) + schéma `FAQPage` nommé** sur les 10 pages MOOC
+>    réelles (sensibilisation/NR/IA × FR/EN/NL + conception FR).
+> Schémas extraits du contenu visible (validité garantie), 27 blocs JSON-LD valides au total
+> (14 FAQPage, 3 HowTo). Tests : 47 node + 6 python OK, 4 `--check` OK — **aucune régression**.
 
 ## ✅ Ce qui marche très bien
 
