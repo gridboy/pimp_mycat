@@ -19,7 +19,7 @@ npx -y skills add <owner/repo> --skill <nom> -g -a mistral-vibe -y
 ## Installation rapide depuis ce dépôt
 
 ```bash
-./scripts/agentskill.sh            # installe les 6 skills recommandés ci-dessous
+./scripts/agentskill.sh            # installe les 8 skills recommandés ci-dessous
 ./scripts/agentskill.sh --dry-run  # voir les commandes sans exécuter
 ./scripts/agentskill.sh seo-audit  # un seul skill
 ```
@@ -36,6 +36,8 @@ Explorer le registre : `npx skills find "code review"` ou `npx skills find seo`.
 | `@github/sql-optimization` | `npx skills add github/awesome-copilot --skill sql-optimization -g -a mistral-vibe -y` | Tuning SQL universel : plans d'exécution, index, pagination, N+1 (MySQL, PG, SQL Server, Oracle) |
 | `@github/refactor` | `npx skills add github/awesome-copilot --skill refactor -g -a mistral-vibe -y` | Refactoring sûr d'un fichier/ dossier avec plan et revue |
 | `@davila7/seo-audit` | `npx skills add davila7/claude-code-templates --skill seo-audit -g -a mistral-vibe -y --full-depth` | Audit SEO on-page/technique d'une URL, rapport structuré |
+| `@davila7/prompt-library` | `npx skills add davila7/claude-code-templates --skill prompt-library -g -a mistral-vibe -y --full-depth` | Bibliothèque de prompts éprouvés : rôles, templates par tâche, techniques de raffinement de prompt |
+| `@davila7/bash-linux` | `npx skills add davila7/claude-code-templates --skill bash-linux -g -a mistral-vibe -y --full-depth` | Patterns Bash/Linux : commandes critiques, piping, gestion d'erreurs, scripting |
 
 Vérifications :
 

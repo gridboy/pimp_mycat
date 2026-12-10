@@ -122,6 +122,8 @@ npx -y skills add github/awesome-copilot         --skill excalidraw-diagram-gene
 npx -y skills add github/awesome-copilot         --skill sql-optimization             -g -a mistral-vibe -y
 npx -y skills add github/awesome-copilot         --skill refactor                     -g -a mistral-vibe -y
 npx -y skills add davila7/claude-code-templates  --skill seo-audit --full-depth      -g -a mistral-vibe -y
+npx -y skills add davila7/claude-code-templates  --skill prompt-library --full-depth -g -a mistral-vibe -y
+npx -y skills add davila7/claude-code-templates  --skill bash-linux --full-depth     -g -a mistral-vibe -y
 ```
 
 Explorer d'autres skills (Code Review, Testing, DevOps, SEO…) :

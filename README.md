@@ -42,7 +42,7 @@ Ce projet rassemble deux choses :
 ./scripts/install.sh          # guidé, avec sauvegardes
 ./scripts/install.sh --dry-run  # voir ce qui serait fait sans rien toucher
 ./scripts/install-skills.sh    # installe les 4 skills communautaires (caveman, deep-research, …)
-./scripts/agentskill.sh        # installe 6 skills du registre agentskills.io (frontend-design, seo-audit, …)
+./scripts/agentskill.sh        # installe 8 skills du registre agentskills.io (frontend-design, seo-audit, prompt-library, bash-linux, …)
 ```
 
 > **Règle d'or de sécurité** : ne jamais lire, afficher ou écrire `~/.vibe/.env` avec un outil — ce fichier contient les clés API. On l'édite à la main, et on ne le commit nulle part.

@@ -60,6 +60,8 @@ install_skill github/awesome-copilot            excalidraw-diagram-generator
 install_skill github/awesome-copilot            sql-optimization
 install_skill github/awesome-copilot            refactor
 install_skill davila7/claude-code-templates     seo-audit --full-depth
+install_skill davila7/claude-code-templates     prompt-library --full-depth
+install_skill davila7/claude-code-templates     bash-linux --full-depth
 
 echo
 echo "== Vérification =="
