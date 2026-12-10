@@ -30,6 +30,19 @@ Périmètre : `/Volumes/Ugreen/projects/inr/academie-nr-site` (site statique HTM
 
 **Bon niveau global, aucune fuite de secrets, déploiement propre.** Aucun point critique ; 1 point moyen (chaîne cron→deploy) et 3 faibles à planifier.
 
+## ✅ Correctifs appliqués (branche `fix/security-hardening-2026-12`, 2026-12-10)
+
+| Point | Correctif | Preuve de non-régression |
+|---|---|---|
+| Faible — dotfiles | `.htaccess` : `RedirectMatch 404 "^/\.(?!well-known(?:/|$))[^/]*(?:/|$)"` (défense en profondeur ; le filtre `isPublicFile` du déploiement bloque déjà les dotfiles, testé) | regex validée sur 16 cas (bloque `/.git/config`, `/.env`, `/.remember/…` ; laisse `/.well-known/security.txt`, ACME et tout le site) |
+| Faible — tag mutable | `deploy.yml` : `appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0` | YAML valide (ruby Psych) ; test `seo-discovery.test.mjs` mis à jour pour **exiger** l'épingle SHA 40 hex |
+| Faible — lib en retard | tarteaucitron **1.37.0 → 1.39.0** (inclut le correctif de sécurité v1.39.0 « be sure a service is loaded ») | suite complète rejouée |
+| — | `.gitignore` : `__pycache__/` | — |
+
+**Résultats des tests, avant = après** : 47 tests node pass / 0 fail, 6 tests python OK, et les 4 `--check` du workflow (`render-veille`, `generate-sitemap`, `render-chrome`, `generate-llms-full`) OK. **Aucune régression.**
+
+**Reste ouvert (non modifié pour éviter tout changement de comportement)** : le point moyen « cron `refresh-veille.yml` → commit sur `main` → déploiement auto » — le contenu du flux est échappé (pas de XSS), mais si vous voulez, on peut déplacer le déploiement sur `workflow_dispatch` uniquement : à décider ensemble.
+
 ## Commandes de réaudit rapide (read-only)
 
 ```bash
