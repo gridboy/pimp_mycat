@@ -20,6 +20,7 @@ Ce projet rassemble deux choses :
 | [03 — Configuration avancée](docs/03-configuration-avancee.md) | `config.toml` complet commenté, hooks, agents, skills, MCP, connecteurs, dossiers de confiance |
 | [04 — Astuces et usage quotidien](docs/04-astuces-quotidien.md) | Slash commands, raccourcis clavier, mentions `@`, sessions, policies d'approbation, goals, loops, worktrees… |
 | [05 — Skills communautaires](docs/05-skills-communautaires.md) | caveman, deep-research, challenge-my-thinking, structured-extraction : apports + commandes d'installation |
+| [06 — Registre agentskills.io](docs/06-agentskills-io.md) | frontend-design, deep-research, excalidraw, sql-optimization, refactor, seo-audit via le CLI `npx skills` |
 
 ### Fichiers prêts à l'emploi (`config/`)
 
@@ -41,6 +42,7 @@ Ce projet rassemble deux choses :
 ./scripts/install.sh          # guidé, avec sauvegardes
 ./scripts/install.sh --dry-run  # voir ce qui serait fait sans rien toucher
 ./scripts/install-skills.sh    # installe les 4 skills communautaires (caveman, deep-research, …)
+./scripts/agentskill.sh        # installe 6 skills du registre agentskills.io (frontend-design, seo-audit, …)
 ```
 
 > **Règle d'or de sécurité** : ne jamais lire, afficher ou écrire `~/.vibe/.env` avec un outil — ce fichier contient les clés API. On l'édite à la main, et on ne le commit nulle part.

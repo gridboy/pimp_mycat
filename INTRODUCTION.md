@@ -104,6 +104,29 @@ Vérification dans Vibe : `/skills` liste les skills installés ;
 `gh skill list --agent mistral-vibe` côté shell.
 Détail des apports de chaque skill : `docs/05-skills-communautaires.md`.
 
+### 5b. Skills du registre agentskills.io (standard ouvert Agent Skills)
+
+Le standard [agentskills.io](https://agentskills.io/home) se gère avec le CLI `skills`
+(vercel-labs) qui installe directement pour Mistral Vibe (`-a mistral-vibe -g`) :
+
+```bash
+./scripts/agentskill.sh    # installe 6 skills recommandés, voir docs/06
+```
+
+Soit, une commande par skill :
+
+```bash
+npx -y skills add bytedance/deer-flow            --skill frontend-design              -g -a mistral-vibe -y
+npx -y skills add bytedance/deer-flow            --skill deep-research                -g -a mistral-vibe -y
+npx -y skills add github/awesome-copilot         --skill excalidraw-diagram-generator -g -a mistral-vibe -y
+npx -y skills add github/awesome-copilot         --skill sql-optimization             -g -a mistral-vibe -y
+npx -y skills add github/awesome-copilot         --skill refactor                     -g -a mistral-vibe -y
+npx -y skills add davila7/claude-code-templates  --skill seo-audit --full-depth      -g -a mistral-vibe -y
+```
+
+Explorer d'autres skills (Code Review, Testing, DevOps, SEO…) :
+`npx skills find "code review"`. Détails : `docs/06-agentskills-io.md`.
+
 ## 6. Vérifier que tout fonctionne
 
 ```bash
