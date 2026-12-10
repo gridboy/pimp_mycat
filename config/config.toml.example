@@ -1,0 +1,127 @@
+# =============================================================================
+# config.toml.example — Configuration Vibe complète et commentée
+# Destination : ~/.vibe/config.toml  (ou .vibe/config.toml pour un projet)
+#
+#  - Copier, décommenter et adapter. Vibe crée un fichier "creux" au premier
+#    réglage sauvegardé : tout ce qui n'est pas écrit = valeur par défaut.
+#  - Toute clé accepte une surcharge par variable d'environnement préfixée
+#    VIBE_ (ex. VIBE_ACTIVE_MODEL=..., VIBE_STRICT_CONFIG=1).
+#  - Valider avec : vibe config schema   (schéma JSON de tous les réglages)
+#  - strict_config = true : une clé inconnue bloque le démarrage (warning sinon).
+# =============================================================================
+
+# --- Modèle actif ------------------------------------------------------------
+# Alias du modèle par défaut. "" = suit la recommandation du catalogue Mistral.
+active_model = "mistral-medium-3.5"
+
+# --- Provider Mistral (déjà embarqué, clé dans ~/.vibe/.env) -----------------
+[[providers]]
+name = "mistral"
+api_base = "https://api.mistral.ai/v1"     # ou api.eu.mistral.ai / api.us.mistral.ai
+api_key_env_var = "MISTRAL_API_KEY"
+backend = "mistral"
+
+# --- Modèles ------------------------------------------------------------------
+# name = nom canonique API, alias = nom court pour /model et --model.
+[[models]]
+name = "mistral-vibe-cli-latest"
+provider = "mistral"
+alias = "mistral-medium-3.5"
+temperature = 1.0
+# input_price = 1.5            # $ / million de tokens en entrée
+# output_price = 7.5           # $ / million de tokens en sortie
+# cached_input_price = 0.15    # tarif du cache
+thinking = "high"              # off | low | medium | high | xhigh | max
+# thinking_levels = ["off", "low", "medium", "high"]  # niveaux offerts par /thinking
+supports_images = true         # accepte les images @-mentionnées
+
+# Restreindre les modèles sélectionnables (noms canoniques, glob ou "re:").
+# allowed_models = ["mistral-vibe-cli-*"]
+
+# Modèle de vision de secours si le modèle actif ne voit pas les images.
+# Par défaut un modèle supports_images du MÊME provider est utilisé.
+# [vision_model]
+# name = "mistral-vibe-cli-latest"
+# provider = "mistral"
+# alias = "vision"
+# supports_images = true
+
+# Modèles des tâches en arrière-plan (titres de session, smart-approve, suggestions).
+# "active" = modèle de la session ; sinon alias d'un [[models]] ci-dessus.
+# [utility_models]
+# title = "active"
+# smart_approve = "active"
+# prompt_suggestion = "local"
+
+# --- Comportement --------------------------------------------------------------
+# outside_workdir = "ask"          # accès hors dossier : "ask" (défaut) ou "deny"
+# bypass_tool_permissions = false  # ne PAS activer au quotidien
+default_approval_policy = "accept-edits"  # ask | accept-edits | smart-approve | auto-approve
+default_agent = "default"
+# enable_auto_approve = false      # interdit le mode yolo (entreprise)
+
+# Réseaux / API
+api_timeout = 720.0                 # timeout requête API (secondes)
+api_retry_max_elapsed_time = 300.0  # budget total de retries (secondes)
+api_stream_idle_timeout = 300.0     # silence compté comme stall (0 = désactivé)
+output_limit_retries = 6            # retries si la réponse est coupée par la limite de sortie
+compaction_reasoning_limit_tokens = 32000
+# auto_compact_threshold = 200000   # seuil de compaction global (défaut : dérivé du modèle)
+
+# Divers
+include_commit_signature = true     # "Co-Authored-By" dans les commits git
+include_project_context = true      # infos projet (git, cwd) dans le prompt système
+system_prompt_id = "cli"            # "cli" ou nom d'un .md de prompts
+enable_telemetry = true
+enable_update_checks = true         # check quotidien, jamais de mise à jour silencieuse
+enable_notifications = true
+# keep_awake = false                # empêche la veille pendant un tour
+# strict_config = true              # bloque le démarrage sur clé inconnue
+# log_level = "WARNING"             # DEBUG | INFO | WARNING | ERROR | CRITICAL
+
+# --- Outils --------------------------------------------------------------------
+# enabled_tools = ["bash", "read_file"]       # whitelist (glob / re:)
+# disabled_tools = ["connector_web_search_open_url"]
+
+# Commandes shell toujours approuvées (le clic "Always allow" écrit ici).
+[tools.bash]
+allowlist_extra = [
+  "git status",
+  "git diff",
+  "git log",
+  "npm test",
+  "uv run",
+]
+
+# --- Skills --------------------------------------------------------------------
+# skill_paths = ["/chemin/vers/skills"]
+# enabled_skills = ["vibe", "ma-skill-*"]
+# disabled_skills = ["experimental-*"]
+
+# --- Agents --------------------------------------------------------------------
+# agent_paths = ["/chemin/vers/agents"]
+# enabled_agents = ["ask", "accept-edits"]
+# disabled_agents = ["auto-approve"]
+
+# --- Connecteurs Mistral (auto-découverts avec la clé) --------------------------
+# enable_connectors = true
+# [[connectors]]
+# name = "github"
+# disabled = true
+
+# --- Sessions ------------------------------------------------------------------
+[session_logging]
+enabled = true
+# save_dir = ""                  # défaut : ~/.vibe/logs/session
+generate_titles = true           # titres auto ; false = aperçu du message
+
+# --- UI (Vibe CLI) ---------------------------------------------------------------
+# theme = "auto"                 # auto | mistral-dark | mistral-light
+# vim_keybindings = false
+# autocopy_to_clipboard = true
+# enable_mouse_capture = true
+# enable_sticky_prompt = true
+# enable_user_hints = true       # astuces de raccourcis pendant les attentes
+# collapse_turn_details = false  # regroupe les étapes d'un tour terminé
+# ask_confirmation_on_exit = true
+# log_level = "WARNING"

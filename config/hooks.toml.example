@@ -1,0 +1,48 @@
+# =============================================================================
+# hooks.toml.example — Hooks Vibe utiles au quotidien
+# Destination : ~/.vibe/hooks.toml (global) ou .vibe/hooks.toml (par projet,
+#               chargé seulement si le dossier est de confiance).
+#
+# Chaque hook = commande shell recevant un JSON sur stdin.
+# Réponses : exit 0 + stdout vide = laisser passer ; exit 0 + JSON structuré =
+# agir (decision allow/deny, reason, hook_specific_output...) ; exit != 0 =
+# échec (fail-open, sauf strict = true qui bloque).
+# =============================================================================
+
+# Lint automatique après chaque réponse de l'agent principal.
+[[hooks]]
+name = "lint"
+type = "post_agent"
+match = "main"                 # "main" = seulement l'agent principal, pas les sous-agents
+command = "npm run lint --silent 2>/dev/null || true"
+timeout = 60.0
+description = "Lance le linter après chaque tour"
+
+# Garde-fou : bloque les commandes dangereuses (fail closed).
+# Le script reçoit {"tool_name": "file_system.bash", "tool_input": {"command": "..."}}
+# et répond {"decision": "deny", "reason": "..."} sur stdout si la commande match.
+[[hooks]]
+name = "deny-dangerous"
+type = "pre_tool"
+match = "re:bash|process_start"   # process_start = aussi les processus en arrière-plan
+strict = true                     # un hook en échec bloque l'appel (fail closed)
+command = "python3 ~/.vibe/hooks/guard-dangerous.py"
+timeout = 10.0
+description = "Bloque rm -rf, les écritures hors dossier, etc."
+
+# Notification système quand Vibe demande une approbation ou qu'un tour se termine.
+# (stdout ignoré, exécution en arrière-plan)
+[[hooks]]
+name = "notify"
+type = "notification"
+match = "re:approval_requested|turn_completed"
+command = "osascript -e 'display notification \"Vibe a besoin de vous\" with title \"Vibe\"' 2>/dev/null || true"
+description = "Notification macOS sur approbation demandée / tour terminé"
+
+# Charge un contexte projet au démarrage de chaque session.
+[[hooks]]
+name = "load-context"
+type = "session_start"
+match = "startup"                 # startup | resume | clear | fork
+command = "test -f .vibe/context.md && jq -Rs '{hook_specific_output: {additional_context: .}}' .vibe/context.md || true"
+description = "Injecte .vibe/context.md dans le prochain message"
