@@ -1,55 +1,108 @@
-# pimp_mycat — Base de configuration Mistral + astuces Vibe au quotidien
+# pimp_mycat
 
-Ce projet rassemble deux choses :
+**Base complète pour configurer Mistral dans [Mistral Vibe](https://mistral.ai) + mode d'emploi pour un usage quotidien efficace.**
 
-1. **Une base complète et commentée pour bien configurer Mistral dans Vibe** (clé API, providers, modèles, `config.toml`, hooks, agents, skills) — des fichiers prêts à l'emploi, copiables dans `~/.vibe/`.
-2. **Un guide des trucs et astuces pour rendre Vibe opérationnel et pertinent au quotidien** — commandes, raccourcis, workflows et bonnes pratiques issus de la documentation officielle.
+Ce dépôt fournit :
 
-## Sommaire
+1. **une configuration prête à l'emploi et commentée** (authentification, modèles, `config.toml`, hooks, agents, exemples de skills) à copier dans `~/.vibe/` ;
+2. **des guides pas à pas** (installation → configuration → astuces CLI) ;
+3. **des scripts d'installation** qui posent tout ça proprement, avec sauvegardes ;
+4. **une sélection de skills communautaires** (13 skills) avec leurs commandes d'installation exactes.
 
-> 👉 **Commencer par [INTRODUCTION.md](INTRODUCTION.md)** : toutes les lignes de commande
-> pour installer Vibe, se connecter à Mistral (**abonnement = sign-in navigateur via
-> `vibe --setup`, sans clé API** — ou clé API en alternative), installer **green-vibe**
-> et les **skills communautaires** (caveman, deep-research, challenge-my-thinking, structured-extraction…).
+Tout est en français, chaque commande est copiable-collable telle quelle.
 
-### Guides (`docs/`)
+---
 
-| Guide | Contenu |
-|---|---|
-| [01 — Installation et première clé](docs/01-installation-premiere-cle.md) | Installer Vibe, obtenir sa clé API Mistral, la placer au bon endroit |
-| [02 — Configurer Mistral](docs/02-configurer-mistral.md) | `VIBE_HOME`, `.env`, providers, modèles, variables d'environnement |
-| [03 — Configuration avancée](docs/03-configuration-avancee.md) | `config.toml` complet commenté, hooks, agents, skills, MCP, connecteurs, dossiers de confiance |
-| [04 — Astuces et usage quotidien](docs/04-astuces-quotidien.md) | Slash commands, raccourcis clavier, mentions `@`, sessions, policies d'approbation, goals, loops, worktrees… |
-| [05 — Skills communautaires](docs/05-skills-communautaires.md) | caveman, deep-research, challenge-my-thinking, structured-extraction : apports + commandes d'installation |
-| [06 — Registre agentskills.io](docs/06-agentskills-io.md) | frontend-design, deep-research, excalidraw, sql-optimization, refactor, seo-audit via le CLI `npx skills` |
-
-### Fichiers prêts à l'emploi (`config/`)
-
-| Fichier | Destination | Rôle |
-|---|---|---|
-| [`config/config.toml.example`](config/config.toml.example) | `~/.vibe/config.toml` | Configuration complète commentée (modèles, comportement, outils, sessions) |
-| [`config/hooks.toml.example`](config/hooks.toml.example) | `~/.vibe/hooks.toml` | Hooks utiles (lint, garde-fous, notifications) |
-| [`config/env.example`](config/env.example) | `~/.vibe/.env` | Modèle de fichier de clés (à remplir soi-même, jamais versionné) |
-
-### Exemples réutilisables (`examples/`)
-
-- `examples/agents/` — profils d'agents personnalisés à copier dans `~/.vibe/agents/`
-- `examples/prompts/` — prompts réutilisables (`/nom-du-prompt`) dans `~/.vibe/prompts/`
-- `examples/skills/` — exemple de skill dans `~/.vibe/skills/<nom>/SKILL.md`
-
-### Installation rapide
+## 🚀 Démarrage rapide (5 étapes)
 
 ```bash
-./scripts/install.sh          # guidé, avec sauvegardes
-./scripts/install.sh --dry-run  # voir ce qui serait fait sans rien toucher
-./scripts/install-skills.sh    # installe les 4 skills communautaires (caveman, deep-research, …)
-./scripts/agentskill.sh        # installe 9 skills recommandés (frontend-design, seo-audit, prompt-library, bash-linux, mistral-security-basics, …)
+# 1. Installer Vibe CLI
+uv tool install --python 3.14 mistral-vibe
+vibe --version
+
+# 2. Se connecter à Mistral
+vibe --setup          # abonnement Le Chat : sign-in navigateur, AUCUNE clé API requise
+# alternative compte développeur : éditer ~/.vibe/.env à la main avec MISTRAL_API_KEY=...
+
+# 3. Récupérer cette base et l'installer (sauvegardes .bak automatiques)
+git clone https://github.com/gridboy/pimp_mycat.git && cd pimp_mycat
+./scripts/install.sh --dry-run   # prévisualiser
+./scripts/install.sh             # installer config.toml, hooks, agents, exemples
+
+# 4. Installer green-vibe (plugin Numérique Responsable, 312 règles)
+git clone https://github.com/Institut-du-Numerique-Responsable/green-vibe.git /tmp/green-vibe
+cd /tmp/green-vibe && ./scripts/install.sh     # puis /reload-plugins et /plugins dans Vibe
+
+# 5. Installer les skills communautaires (13 skills)
+cd ~/pimp_mycat
+./scripts/install-skills.sh      # 4 skills via gh skill (caveman, deep-research, ...)
+./scripts/agentskill.sh          # 9 skills via npx skills (frontend-design, seo-audit, ...)
 ```
 
-> **Règle d'or de sécurité** : ne jamais lire, afficher ou écrire `~/.vibe/.env` avec un outil — ce fichier contient les clés API. On l'édite à la main, et on ne le commit nulle part.
+**Vérification** : `vibe -p "Dis bonjour."` répond ; dans Vibe, `/skills` liste les skills, `/plugins` montre green-vibe, `/config` permet d'ajuster. Détails : [INTRODUCTION.md](INTRODUCTION.md).
 
-## Philosophie
+---
 
-- **Configuration explicite > magie** : tout est en TOML lisible et commenté.
-- **Sécurité par défaut** : dossiers de confiance, policies d'approbation, allowlists de commandes, hooks de garde-fous.
-- **Productivité quotidienne** : chaque astuce du guide 04 est actionnable immédiatement.
+## 📖 Les guides (`docs/`)
+
+| # | Guide | Ce qu'on y apprend |
+|---|---|---|
+| 01 | [Installation et connexion à Mistral](docs/01-installation-premiere-cle.md) | Installer Vibe, `VIBE_HOME`, **abonnement (sign-in navigateur)** ou clé API, vérification |
+| 02 | [Configurer Mistral](docs/02-configurer-mistral.md) | Provider, modèles/alias/thinking/prix, variables `VIBE_*`, MCP, connecteurs, `vibe config schema` |
+| 03 | [Configuration avancée](docs/03-configuration-avancee.md) | `config.toml` complet, dossiers de confiance, `AGENTS.md`, policies d'approbation, permissions d'outils, hooks, agents, skills, sessions |
+| 04 | [Astuces et usage quotidien](docs/04-astuces-quotidien.md) | Les 10 slash commands indispensables, raccourcis clavier, mentions `@`, sessions (`-c`/`--resume`/`--worktree`), sécurité, gestion du contexte et des coûts |
+| 05 | [Skills communautaires (gh skill)](docs/05-skills-communautaires.md) | caveman, deep-research, challenge-my-thinking, structured-extraction : apports + commandes + alternative manuelle |
+| 06 | [Registre agentskills.io](docs/06-agentskills-io.md) | frontend-design, deep-research, excalidraw-diagram-generator, sql-optimization, refactor, seo-audit, prompt-library, bash-linux, mistral-security-basics : table handle → commande |
+
+## ⚙️ Configuration prête à l'emploi (`config/`)
+
+| Fichier | Destination | Contenu |
+|---|---|---|
+| [`config.toml.example`](config/config.toml.example) | `~/.vibe/config.toml` | Modèle actif, provider Mistral, modèles (alias, thinking, prix, vision), comportement (timeouts, compaction), outils (allowlist bash), sessions, UI — tout est commenté |
+| [`hooks.toml.example`](config/hooks.toml.example) | `~/.vibe/hooks.toml` | Lint en `post_agent`, garde-fou `pre_tool` strict (bloque `rm -rf` etc.), notification, injection de contexte au démarrage |
+| [`env.example`](config/env.example) | `~/.vibe/.env` | **Modèle uniquement** : à remplir à la main, uniquement si vous utilisez une clé API (inutile avec un abonnement) |
+
+## 🧩 Exemples réutilisables (`examples/`)
+
+| Dossier | Destination | Contenu |
+|---|---|---|
+| `examples/agents/` | `~/.vibe/agents/` | `reviewer.toml` (revue de code), `explore.toml` (sous-agent lecture seule) |
+| `examples/prompts/` | `~/.vibe/prompts/` | `review-pr.md` — prompt `/review-pr` de revue de pull request |
+| `examples/skills/` | `~/.vibe/skills/<nom>/` | `exemple-skill/SKILL.md` — modèle de skill (frontmatter + instructions) |
+| `examples/hooks/` | `~/.vibe/hooks/` | `guard-dangerous.py` — script du hook de garde-fou référencé par `hooks.toml.example` |
+
+## 🛠️ Scripts (`scripts/`)
+
+| Script | Usage | Effet |
+|---|---|---|
+| [`install.sh`](scripts/install.sh) | `./scripts/install.sh [--dry-run] [--force]` | Copie config/hooks/agents/prompts/skills d'exemple vers `~/.vibe/` (sauvegarde `.bak`, ne touche jamais `.env`) |
+| [`install-skills.sh`](scripts/install-skills.sh) | `./scripts/install-skills.sh [--dry-run]` | Installe 4 skills via `gh skill install … --agent mistral-vibe --scope user` |
+| [`agentskill.sh`](scripts/agentskill.sh) | `./scripts/agentskill.sh [--dry-run] [nom-du-skill]` | Installe 9 skills via `npx skills add … -g -a mistral-vibe` (+ 1 via `gh skill`) |
+
+Pré-requis : `gh` (≥ 2.90, commande `gh skill`) et/ou Node.js (`npx`) selon le script.
+
+## 🧠 Les 13 skills recommandés
+
+**Via `gh skill`** (`./scripts/install-skills.sh`) : `caveman` (réponses terses, −75 % de tokens), `deep-research` (rapports sourcés), `challenge-my-thinking` (stress-test socratique), `structured-extraction` (données structurées localisées à la source).
+
+**Via `npx skills` / agentskills.io** (`./scripts/agentskill.sh`) : `frontend-design`, `deep-research`, `excalidraw-diagram-generator`, `sql-optimization`, `refactor`, `seo-audit`, `prompt-library`, `bash-linux`, `mistral-security-basics`.
+
+Liste détaillée avec apports et commandes : [docs/05](docs/05-skills-communautaires.md) et [docs/06](docs/06-agentskills-io.md). Explorer d'autres skills : `npx skills find "code review"`.
+
+## 🔒 Règles de sécurité (à lire avant d'installer)
+
+- **Jamais** lire/afficher/écrire `~/.vibe/.env` avec un outil : on l'édite à la main, on ne le commit nulle part (`.gitignore` du dépôt l'exclut de toute façon).
+- **Abonnement** → `vibe --setup` + sign-in navigateur ; tokens dans le keyring système (`VIBE_TOKEN_STORE=keyring|file|memory`).
+- Dossiers de confiance (`/trusted-folders`) : aucune config projet `.vibe/` ne s'exécute hors confiance ; en CI utiliser `vibe --trust -p "…"`.
+- Ne pas activer `bypass_tool_permissions` / `auto-approve` au quotidien ; allowlister plutôt (`[tools.bash] allowlist_extra`).
+- Inspecter le `SKILL.md` d'un skill tiers avant installation (`gh skill preview OWNER/REPO skill`).
+
+## 🗺️ Philosophie
+
+- **Explicite > magique** : tout est en TOML lisible et commenté.
+- **Sûr par défaut** : confiance, policies d'approbation, allowlists, hooks de garde-fous.
+- **Utile chaque jour** : chaque astuce du guide 04 s'applique immédiatement.
+
+## 🤝 Contribuer
+
+Issues et PRs bienvenues sur [github.com/gridboy/pimp_mycat](https://github.com/gridboy/pimp_mycat). Historique propre : commits signés gridboy uniquement.
