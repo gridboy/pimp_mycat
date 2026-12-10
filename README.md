@@ -8,8 +8,9 @@ Ce projet rassemble deux choses :
 ## Sommaire
 
 > 👉 **Commencer par [INTRODUCTION.md](INTRODUCTION.md)** : toutes les lignes de commande
-> pour installer Vibe, configurer sa clé Mistral, installer **green-vibe** et les
-> **skills communautaires** (caveman, deep-research, challenge-my-thinking, structured-extraction).
+> pour installer Vibe, se connecter à Mistral (**abonnement = sign-in navigateur via
+> `vibe --setup`, sans clé API** — ou clé API en alternative), installer **green-vibe**
+> et les **skills communautaires** (caveman, deep-research, challenge-my-thinking, structured-extraction…).
 
 ### Guides (`docs/`)
 

@@ -81,12 +81,14 @@ run mkdir -p "$VIBE_HOME_DIR/hooks"
 install_file "$REPO_DIR/examples/hooks/guard-dangerous.py" "$VIBE_HOME_DIR/hooks/guard-dangerous.py"
 run chmod +x "$VIBE_HOME_DIR/hooks/guard-dangerous.py"
 
-# 4. .env : JAMAIS copié automatiquement — la clé se renseigne à la main.
+# 4. Authentification : JAMAIS de .env copié automatiquement.
+#    - Abonnement Le Chat (recommandé) : aucune clé, lancer `vibe --setup` (sign-in navigateur).
+#    - Compte développeur : éditer À LA MAIN ~/.vibe/.env avec MISTRAL_API_KEY=...
 if [ ! -f "$VIBE_HOME_DIR/.env" ]; then
   echo
-  echo "== Clé API =="
-  echo "Édite MAINTENANT à la main :  $VIBE_HOME_DIR/.env"
-  echo "avec le contenu :  MISTRAL_API_KEY=ta-cle"
+  echo "== Authentification Mistral =="
+  echo "Abonnement : lance simplement 'vibe --setup' (sign-in navigateur, aucune clé)."
+  echo "Clé API     : édite À LA MAIN $VIBE_HOME_DIR/.env avec MISTRAL_API_KEY=ta-cle"
   echo "(modèle : $REPO_DIR/config/env.example — ne contient aucune vraie clé)"
 fi
 

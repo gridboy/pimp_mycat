@@ -1,4 +1,4 @@
-# 01 — Installation et première clé API Mistral
+# 01 — Installation et connexion à Mistral (abonnement ou clé API)
 
 ## Installer Vibe CLI
 
@@ -22,9 +22,25 @@ vibe update        # équivalent à vibe --check-upgrade
 
 Autres points d'entrée : `vibe --setup` relance l'onboarding, `vibe -p "texte"` exécute en mode programmatique (one-shot).
 
-## Obtenir sa clé API Mistral
+## Se connecter à Mistral — deux méthodes
 
-1. Se connecter sur [console.mistral.ai](https://console.mistral.ai) (sign-in navigateur possible via l'onboarding de Vibe).
+### Méthode recommandée avec un abonnement : sign-in navigateur (Le Chat)
+
+Si vous avez un **abonnement** (plan chat, ex. via Le Chat), aucune clé API n'est
+nécessaire : Vibe s'authentifie par le navigateur.
+
+```bash
+vibe --setup        # onboarding interactif
+# → méthode d'auth : "Launch browser" → connexion sur console.mistral.ai
+```
+
+Les tokens OAuth sont stockés dans le **keyring du système** (ou fichier `0600`
+sur les machines headless — réglable via `VIBE_TOKEN_STORE=keyring|file|memory`).
+Dans la session, `/whoami` affiche l'utilisateur, le workspace et le plan connectés.
+
+### Méthode alternative : clé API (compte développeur / usage API)
+
+1. Se connecter sur [console.mistral.ai](https://console.mistral.ai).
 2. Créer une clé API dans la section **API keys**.
 3. La placer dans `~/.vibe/.env` (voir ci-dessous).
 
@@ -48,7 +64,7 @@ Par défaut, toute la configuration utilisateur vit dans `~/.vibe/` :
 
 On peut déplacer ce répertoire avec la variable d'environnement `VIBE_HOME`.
 
-## Placer la clé API — la seule bonne méthode
+## Placer la clé API (méthode alternative uniquement) — la seule bonne méthode
 
 Éditer **à la main** le fichier `~/.vibe/.env` :
 
@@ -64,13 +80,17 @@ MISTRAL_API_KEY=ta-cle-api-mistral
 
 Ce fichier est chargé au démarrage et ses valeurs sont injectées dans l'environnement. **Ne jamais le lire, l'afficher, le copier ou le commiter** — aucun outil (Vibe compris) ne doit y accéder. Un modèle de fichier est fourni dans [`config/env.example`](../config/env.example).
 
+> Avec un **abonnement**, ce fichier n'est pas nécessaire : le sign-in navigateur
+> fournit l'authentification (et le catalogue de modèles fonctionne aussi avec le sign-in).
+
 ## Vérifier que tout fonctionne
 
 ```bash
 vibe -p "Dis bonjour en une phrase."
 ```
 
-Si la clé est valide, Vibe répond. En interactif, `/whoami` affiche l'utilisateur, le workspace et le plan Mistral connectés.
+Vibe répond dès que l'authentification est valide (sign-in navigateur ou clé API).
+En interactif, `/whoami` affiche l'utilisateur, le workspace et le plan Mistral connectés.
 
 ## Premier lancement interactif
 

@@ -4,7 +4,13 @@ Ce guide explique comment brancher Vibe sur l'API Mistral et choisir ses modèle
 
 ## 1. Le provider Mistral (déjà prêt par défaut)
 
-Le provider `mistral` est embarqué. Il suffit que la variable `MISTRAL_API_KEY` soit définie (via `.env` ou l'environnement) :
+Le provider `mistral` est embarqué. Deux modes d'authentification :
+
+- **Abonnement (Le Chat)** : sign-in navigateur via `vibe --setup` — aucune clé
+  nécessaire ; les tokens OAuth vivent dans le keyring système (`VIBE_TOKEN_STORE`).
+- **Clé API** : variable `MISTRAL_API_KEY` définie via `~/.vibe/.env` ou l'environnement.
+
+Dans les deux cas, le catalogue de modèles Mistral est disponible (`enable_model_catalog = true`) et `/whoami` confirme la connexion.
 
 ```toml
 [[providers]]
@@ -84,7 +90,7 @@ Par défaut, un modèle non-vision emprunte automatiquement un modèle `supports
 | Variable | Rôle |
 |---|---|
 | `VIBE_HOME` | Déplace le home Vibe (défaut `~/.vibe`) |
-| `MISTRAL_API_KEY` | Clé API du provider Mistral |
+| `MISTRAL_API_KEY` | Clé API du provider Mistral — **inutile avec un abonnement** (sign-in navigateur via `vibe --setup`) |
 | `VIBE_ACTIVE_MODEL` | Surcharge le modèle actif |
 | `VIBE_*` | **Toute** clé de config est surchargeable avec le préfixe `VIBE_` (ex. `VIBE_STRICT_CONFIG=1`) |
 | `VIBE_TOKEN_STORE` | `keyring` \| `file` \| `memory` — stockage des tokens OAuth MCP |

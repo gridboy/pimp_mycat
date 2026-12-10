@@ -19,27 +19,33 @@ vibe --version          # vérifie l'installation
 vibe update             # vérifie les mises à jour (jamais de mise à jour silencieuse)
 ```
 
-## 2. Configurer sa clé API Mistral (une seule fois)
+## 2. Se connecter à Mistral (une seule fois)
+
+**Avec un abonnement (Le Chat) — recommandé, aucune clé API nécessaire :**
+
+```bash
+vibe --setup
+# → "Launch browser" → connexion sur console.mistral.ai
+# les tokens OAuth vont dans le keyring système (VIBE_TOKEN_STORE=keyring|file|memory)
+```
+
+**Avec une clé API (compte développeur) — alternative :**
 
 ```bash
 # Éditer À LA MAIN le fichier de secrets — jamais avec un outil :
-$EDITOR ~/.vibe/.env
+$EDITOR ~/.vibe/.env        # contient : MISTRAL_API_KEY=ta-cle
 ```
 
-Contenu du fichier :
-
-```dotenv
-MISTRAL_API_KEY=ta-cle-api-mistral
-```
-
-Vérification :
+Vérification (dans les deux cas) :
 
 ```bash
 vibe -p "Dis bonjour en une phrase."
+# en interactif : /whoami  → utilisateur, workspace, plan
 ```
 
 > Règle d'or : `~/.vibe/.env` contient des secrets. On ne le lit, ne l'affiche,
-> ne le copie et ne le commit **jamais**.
+> ne le copie et ne le commit **jamais**. Avec un abonnement, on n'a pas besoin
+> de ce fichier.
 
 ## 3. Récupérer et installer cette base
 
