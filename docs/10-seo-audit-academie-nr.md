@@ -8,7 +8,13 @@
 |---|---|---|
 | SEO | **9/10** | Fort |
 | GEO | **9/10** | Fort |
-| AEO | **7/10** | Correct, améliorable |
+| AEO | **7/10 → 8/10 après correctif** | Correct, amélioré |
+
+> **AEO amélioré le 2026-12-10** (branche `fix/security-hardening-2026-12`) : ajout de JSON-LD
+> `HowTo` (6 étapes visibles) + `FAQPage` (2 questions visibles) sur les 3 pages certification
+> (FR/EN/NL), extraits du contenu affiché pour garantir la validité. Tests : 47 node + 6 python OK,
+> 4 `--check` OK — aucune régression. Reste : étendre FAQ/HowTo aux pages MOOC/ressources si du
+> contenu Q/R y est ajouté.
 
 ## ✅ Ce qui marche très bien
 
