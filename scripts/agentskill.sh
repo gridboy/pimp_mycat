@@ -63,6 +63,22 @@ install_skill davila7/claude-code-templates     seo-audit --full-depth
 install_skill davila7/claude-code-templates     prompt-library --full-depth
 install_skill davila7/claude-code-templates     bash-linux --full-depth
 
+# mistral-security-basics (skillsdirectory.com/skills/dicklesworthstone-mistral-security-basics)
+# Le dépôt d'origine Dicklesworthstone/pi_agent_rust ne la contient plus ; la source
+# vivante est jeremylongshore/claude-code-plugins-plus-skills (chemin exact, install
+# légère via gh skill plutôt qu'un clone complet du dépôt).
+if [ -n "$ONLY" ] && [ "$ONLY" != "mistral-security-basics" ]; then :; else
+  echo "==> jeremylongshore/claude-code-plugins-plus-skills @ mistral-security-basics"
+  if command -v gh >/dev/null 2>&1; then
+    run gh skill install jeremylongshore/claude-code-plugins-plus-skills \
+      plugins/saas-packs/mistral-pack/skills/mistral-security-basics/SKILL.md \
+      --agent mistral-vibe --scope user -f
+  else
+    echo "Erreur : 'gh' requis pour mistral-security-basics" >&2
+    [ "$DRY_RUN" -eq 1 ] || exit 1
+  fi
+fi
+
 echo
 echo "== Vérification =="
 if [ "$DRY_RUN" -eq 1 ]; then
